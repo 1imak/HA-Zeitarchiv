@@ -144,7 +144,7 @@
       },
       "card_sharing": {
         "title": "Zeitarchiv – udostępnianie karty",
-        "description": "Wybrane tutaj wykresy i tabele są dostępne w karcie Zeitarchiv dla wszystkich zalogowanych użytkowników, również bez uprawnień administratora. Wszyscy użytkownicy mogą niezależnie od tego pobierać dane miniwykresu pod kartą kafelka. Karta z dowolnie wybranymi encjami pozostaje zarezerwowana dla administratorów.",
+        "description": "Wybrane tutaj wykresy i tabele są dostępne w karcie Zeitarchiv dla wszystkich zalogowanych użytkowników, również bez uprawnień administratora. Niezależnie od tego wszyscy użytkownicy mogą pobierać dane miniwykresu pod kafelkiem. Karta z dowolnie wybranymi encjami pozostaje zarezerwowana dla administratorów.",
         "data": {
           "card_shared_charts": "Zapisane wykresy",
           "card_shared_tables": "Zapisane tabele"
