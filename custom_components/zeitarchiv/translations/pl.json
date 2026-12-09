@@ -56,16 +56,16 @@
     },
     "error": {
       "invalid_name": "Wpisz nazwę połączenia.",
-      "cannot_connect": "Nie udało się połączyć z aplikacją. Czy działa i czy port jest dostępny?",
+      "cannot_connect": "Nie udało się połączyć z aplikacją Zeitarchiv. Sprawdź, czy jest uruchomiona i czy port jest dostępny.",
       "invalid_auth": "Aplikacja odrzuciła token API.",
       "unknown": "Nieoczekiwany błąd.",
-      "already_configured": "Połączenie dla tego hosta, portu i tokenu już istnieje."
+      "already_configured": "Połączenie z tym hostem, portem i tokenem już istnieje."
     },
     "abort": {
       "reconfigure_successful": "Połączenie zaktualizowane.",
       "reauth_successful": "Nowy token zapisany.",
       "demo_mode_reauth_cancelled": "Anulowano — dotychczasowy token pozostaje bez zmian.",
-      "already_configured": "Połączenie dla tego hosta, portu i tokenu już istnieje."
+      "already_configured": "Połączenie z tym hostem, portem i tokenem już istnieje."
     }
   },
   "options": {
@@ -166,9 +166,9 @@
       }
     },
     "error": {
-      "invalid_yaml": "YAML jest składniowo nieprawidłowy.",
-      "invalid_structure": "Zawartość nie jest prawidłowym eksportem filtrów Zeitarchiv.",
-      "unsupported_format": "Format lub wersja tego eksportu nie jest obsługiwana.",
+      "invalid_yaml": "Nieprawidłowa składnia YAML.",
+      "invalid_structure": "Wprowadzona zawartość nie jest prawidłowym eksportem filtrów Zeitarchiv.",
+      "unsupported_format": "Format lub wersja tego eksportu nie są obsługiwane.",
       "invalid_domain": "Eksport zawiera nieobsługiwaną domenę.",
       "invalid_entity": "Eksport zawiera nieprawidłowy identyfikator encji.",
       "invalid_pattern": "Wzorzec jest nieprawidłowy. Dozwolone są znaki identyfikatora encji oraz * i ?.",
@@ -181,7 +181,7 @@
   "entity": {
     "sensor": {
       "last_success": {
-        "name": "Ostatnie przesłanie"
+        "name": "Ostatnie przesłanie danych"
       },
       "queue_size": {
         "name": "Kolejka"
@@ -211,21 +211,21 @@
         "name": "Wykryto nieaktywne encje"
       },
       "health_issue": {
-        "name": "Komunikat konserwacyjny"
+        "name": "Powiadomienie o konserwacji"
       },
       "text_states": {
-        "name": "Encje niemożliwe do archiwizacji"
+        "name": "Encje, których nie można archiwizować"
       }
     }
   },
   "issues": {
     "backup_job_failed": {
       "title": "Kopia zapasowa Zeitarchiv nie powiodła się",
-      "description": "Ostatnie tworzenie kopii zapasowej dla „{connection}” nie powiodło się: {detail}\n\nSzczegóły i dalsze kroki znajdziesz w aplikacji Zeitarchiv (Ustawienia → Kopia zapasowa)."
+      "description": "Ostatnie zadanie tworzenia kopii zapasowej dla „{connection}” zakończyło się błędem: {detail}\n\nSzczegóły i dalsze kroki znajdziesz w aplikacji Zeitarchiv (Ustawienia → Kopia zapasowa)."
     },
     "retention_job_failed": {
-      "title": "Zeitarchiv: błąd obsługi okresu przechowywania danych",
-      "description": "Ostatnie zadanie zarządzania okresem przechowywania danych dla „{connection}” nie powiodło się: {detail}\n\nSzczegóły znajdziesz w aplikacji Zeitarchiv (Ustawienia → Archiwizacja)."
+      "title": "Zeitarchiv: błąd zadania kontroli okresu przechowywania",
+      "description": "Ostatnie zadanie kontroli okresu przechowywania danych dla „{connection}” zakończyło się błędem: {detail}\n\nSzczegóły znajdziesz w aplikacji Zeitarchiv (Ustawienia → Archiwizacja)."
     },
     "housekeeping_inactive_entities_error": {
       "title": "Zeitarchiv: encje nieaktywne od dłuższego czasu",
@@ -237,11 +237,11 @@
     },
     "housekeeping_host_disk_space_low": {
       "title": "Kończy się miejsce na dysku hosta",
-      "description": "Dla „{connection}” kończy się wolne miejsce w systemie plików hosta: {detail}\n\nSzczegóły znajdziesz w aplikacji Zeitarchiv (Ustawienia → Housekeeping)."
+      "description": "W systemie plików hosta dla „{connection}” kończy się wolne miejsce: {detail}\n\nSzczegóły znajdziesz w aplikacji Zeitarchiv (Ustawienia → Konserwacja)."
     },
     "demo_mode_paused": {
       "title": "Połączenie Zeitarchiv wstrzymane",
-      "description": "Połączenie „{connection}” obecnie nie wysyła danych, ponieważ aplikacja działa w trybie demo — to nie jest problem z tokenem. Wznowi się samo, gdy aplikacja wróci do trybu produkcyjnego."
+      "description": "Przesyłanie danych przez połączenie „{connection}” jest wstrzymane, ponieważ aplikacja działa w trybie demo. Nie oznacza to problemu z tokenem. Przesyłanie zostanie automatycznie wznowione po powrocie aplikacji do trybu produkcyjnego."
     },
     "text_states_not_archived": {
       "title": "Zeitarchiv: encje z wartościami tekstowymi nie są jeszcze archiwizowane",
@@ -249,15 +249,15 @@
     },
     "entities_state_type_mismatch": {
       "title": "Zeitarchiv: wartości odrzucone z powodu niezgodnego typu",
-      "description": "„{connection}” odrzuca wartości, ponieważ encja dostarcza tekst zamiast liczb lub odwrotnie: {detail}\n\nPierwsza wartość ustala typ encji. Jeśli encja nadal dostarcza wartości innego typu, usuń ją w aplikacji Zeitarchiv (zacznie wtedy od nowa) lub odznacz ją w integracji."
+      "description": "Połączenie „{connection}” odrzuca wartości, ponieważ encja przesyła tekst zamiast liczb lub odwrotnie: {detail}\n\nTyp encji jest ustalany na podstawie pierwszej wartości. Jeśli encja nadal przesyła wartości innego typu, usuń ją w aplikacji Zeitarchiv (rejestrowanie rozpocznie się wtedy od nowa) lub usuń ją z wyboru encji w integracji."
     },
     "entities_state_limit_reached": {
-      "title": "Zeitarchiv: stany odrzucone, osiągnięto limit",
+      "title": "Zeitarchiv: stany odrzucone z powodu osiągnięcia limitu",
       "description": "„{connection}” odrzuca nowe stany: {detail}\n\nCzujniki przyjmujące dowolne wartości tekstowe nie powinny być archiwizowane — odznacz encję w integracji."
     },
     "entities_unit_mismatch": {
       "title": "Zeitarchiv: zmiana jednostki bez możliwości przeliczenia",
-      "description": "„{connection}” otrzymuje dla encji inną jednostkę niż zapisana, której nie da się przeliczyć: {detail}\n\nWartości są zapisywane bez zmian, przez co szereg czasowy zawiera wartości w obu jednostkach. Sprawdź encję w aplikacji Zeitarchiv."
+      "description": "Połączenie „{connection}” otrzymuje wartości encji w jednostce innej niż zapisana i nie można ich przeliczyć: {detail}\n\nWartości są zapisywane bez zmian, przez co szereg czasowy zawiera wartości w obu jednostkach. Sprawdź encję w aplikacji Zeitarchiv."
     }
   }
 }
